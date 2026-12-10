@@ -23,9 +23,9 @@
   },
   "devDependencies": {
     "@discord-mcbe/internal-config": "workspace:",
-    "@iconify-json/lucide": "^1.2.163",
+    "@iconify-json/lucide": "^1.2.165",
     "typescript": "^6.0.3",
     "unplugin-icons": "^24.0.0",
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.172.1"
   }
 }

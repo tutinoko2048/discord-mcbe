@@ -20,7 +20,7 @@
     "@types/node": "^26.6.11",
     "bun-types": "catalog:",
     "rimraf": "^6.1.4",
-    "turbo": "^2.11.13",
+    "turbo": "^2.11.14",
     "typedoc": "^0.28.20",
     "typedoc-material-theme": "^1.4.1",
     "typedoc-plugin-merge-modules": "^7.0.0",
@@ -31,7 +31,7 @@
     "runtime": [
       {
         "name": "node",
-        "version": "^26",
+        "version": "^26.15.0",
         "onFail": "download"
       },
       {
@@ -41,5 +41,5 @@
       }
     ]
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.28.0"
 }
