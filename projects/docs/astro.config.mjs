@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightThemeRapide from 'starlight-theme-rapide';
 import Icons from 'unplugin-icons/vite';
+import { cloudflare } from '@cloudflare/vite-plugin';
 import { DISCORD_URL } from './src/variables';
 
 // Pagefind's Linux ARM64 binary does not support hosts with a 16 KiB page size.
@@ -145,6 +146,6 @@ gtag('config', ${JSON.stringify(gaMeasurementId)});`,
     }),
   ],
   vite: {
-    plugins: [Icons({ compiler: 'astro' })],
+    plugins: [Icons({ compiler: 'astro' }), cloudflare()],
   },
 });

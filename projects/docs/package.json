@@ -11,7 +11,9 @@
     "lint:fix": "vp lint --fix",
     "format": "vp fmt",
     "check": "astro sync && vp check && astro check",
-    "clean": "rimraf dist .turbo .astro"
+    "clean": "rimraf dist .turbo .astro",
+    "generate-types": "cf workers types",
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -22,10 +24,11 @@
     "ua-parser-modern": "^0.1.1"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.1",
     "@discord-mcbe/internal-config": "workspace:",
-    "@iconify-json/lucide": "^1.2.163",
+    "@iconify-json/lucide": "^1.2.165",
+    "cf": "^1.0.0",
     "typescript": "^6.0.3",
-    "unplugin-icons": "^24.0.0",
-    "wrangler": "^4.170.0"
+    "unplugin-icons": "^24.0.0"
   }
 }
