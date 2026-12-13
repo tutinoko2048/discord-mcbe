@@ -386,6 +386,9 @@ importers:
       '@discord-mcbe/internal-config':
         specifier: 'workspace:'
         version: link:../../packages/internal-config
+      '@discord-mcbe/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@iconify-json/lucide':
         specifier: ^1.2.165
         version: 1.2.165

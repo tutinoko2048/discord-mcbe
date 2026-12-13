@@ -51,6 +51,6 @@ export class BridgeClient extends BaseClient<ServerNetBridgeClient> {
 }
 
 export { ServerNetBridgeClient };
-export type { IBridgeClient } from './transport/interfaces';
+export type { ClientBoundRequestHandler, IBridgeClient } from './transport/interfaces';
 export * from './transport/server-net';
 export * from './client';

@@ -1,6 +1,10 @@
 {
   "extends": "@discord-mcbe/internal-config/typescript",
   "include": ["src"],
+  "typedocOptions": {
+    // Internal types the public API refers to; listed so TypeDoc does not warn about them.
+    "intentionallyNotExported": ["ClientBoundApplicationRequestResponse", "Listener"]
+  },
   "compilerOptions": {
     "composite": true,
     "noEmit": false,

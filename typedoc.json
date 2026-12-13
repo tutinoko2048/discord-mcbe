@@ -4,7 +4,7 @@
   "entryPoints": ["projects/server", "packages/client", "packages/shared"],
   "entryPointStrategy": "packages",
   "plugin": ["typedoc-material-theme", "typedoc-plugin-merge-modules"],
-  "out": "./projects/docs/dist/reference",
+  "out": "./projects/docs/public/reference",
   "themeColor": "#4a53df",
   "mergeModulesRenameDefaults": true,
   "mergeModulesMergeMode": "module",

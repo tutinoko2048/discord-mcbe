@@ -10,7 +10,7 @@ AstroとStarlightで構築した、discord-mcbeの日本語・英語ドキュメ
 pnpm --filter @discord-mcbe/docs dev
 ```
 
-本番ビルドではAstroサイトに続いてTypeDocのAPIリファレンスも生成されます。
+本番ビルドでは、先にTypeDocのAPIリファレンスを`public/reference`へ生成し、Astroがそれを`/reference/`として出力に含めます。
 
 ```bash
 pnpm --filter @discord-mcbe/docs build
@@ -20,9 +20,13 @@ pnpm --filter @discord-mcbe/docs build
 
 ## デプロイ
 
-`main`または`rewrite`ブランチへのpushとGitHub Releaseの公開時に、`.github/workflows/deploy-docs.yml`がCloudflare Workersへデプロイします。リリース時はタグをcheckoutするため、ランチャーとアドオンのダウンロードリンクが、そのリリース時点の`package.json`に記載されたバージョンへ更新されます。
+Cloudflare Workers BuildsがGitHubと連携し、`main`へのpushでCloudflare Workersへデプロイします（ほかのブランチはプレビュー）。ビルドとデプロイのコマンドはCloudflareのダッシュボードで設定しています。
 
-GitHub Actionsには`CLOUDFLARE_ACCOUNT_ID`と`CLOUDFLARE_API_TOKEN`のRepository secretsが必要です。workflowは手動実行にも対応しています。
+- ビルドコマンド: `pnpm --filter @discord-mcbe/shared build && pnpm --filter @discord-mcbe/docs build`
+- デプロイコマンド: `pnpm exec cf deploy --prebuilt`（プレビューは`pnpm exec cf previews deploy --prebuilt`）
+- ルートディレクトリ: `projects/docs`
+
+`--prebuilt`を付けると、`cf deploy`はAstroをビルドし直さず、ビルドコマンドが作った`.cloudflare/output`をそのままアップロードします。APIリファレンスはAstroの出力に含める必要があるため、`public/reference`へ生成しています。turboはビルド結果（`outputs`）を設定していないので、キャッシュが当たると出力が作られません。そのためビルドコマンドではturboを使っていません。
 
 ## 正式版リリース時の確認
 

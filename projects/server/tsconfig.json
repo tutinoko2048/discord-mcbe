@@ -1,6 +1,10 @@
 {
   "extends": "@discord-mcbe/internal-config/typescript",
   "include": ["src", "examples", "scripts"],
+  "typedocOptions": {
+    // Internal types the public API refers to; listed so TypeDoc does not warn about them.
+    "intentionallyNotExported": ["ConnectionState", "messageFilterSchema"]
+  },
   "compilerOptions": {
     "types": ["bun-types", "./src/global.d.ts"],
     "target": "ESNext",

@@ -4,14 +4,14 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pnpm run build:reference",
+    "build": "pnpm run build:reference && astro build",
     "build:reference": "pnpm run -w build:reference",
     "preview": "astro preview",
     "lint": "vp lint",
     "lint:fix": "vp lint --fix",
     "format": "vp fmt",
     "check": "astro sync && vp check && astro check",
-    "clean": "rimraf dist .turbo .astro",
+    "clean": "rimraf dist public/reference .turbo .astro",
     "generate-types": "cf workers types",
     "deploy": "cf deploy"
   },
@@ -26,6 +26,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.1",
     "@discord-mcbe/internal-config": "workspace:",
+    "@discord-mcbe/shared": "workspace:*",
     "@iconify-json/lucide": "^1.2.165",
     "cf": "^1.0.0",
     "typescript": "^6.0.3",
