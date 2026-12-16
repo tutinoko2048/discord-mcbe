@@ -9,6 +9,12 @@ import {
   type ServerBoundNotificationPacket,
 } from '@discord-mcbe/shared';
 import { ServerNetBridgeServer, type ISession, WebSocketBridgeServer, SocketSession } from './transport';
+import {
+  describeListenError,
+  formatHostPort,
+  isSpecificHost,
+  listenHostSuffix,
+} from './transport/listen-address';
 import { _t, Logger } from '../util';
 import { WorldConnectEvent, WorldDisconnectEvent } from '../events';
 
@@ -33,14 +39,18 @@ export class MinecraftHandler {
       session: ISession,
       packet: ServerBoundApplicationRequestPacket | ServerBoundNotificationPacket,
     ) => this.handlePacket(session, packet);
+    const { BRIDGE_HOST: bridgeHost, SOCKET_HOST: socketHost } = this.app.env;
     this.script = new ServerNetBridgeServer({
       port: this.app.env.BRIDGE_PORT,
+      host: bridgeHost || undefined,
       handlePacket,
     });
     this.socket = new WebSocketBridgeServer(
       this.app,
       {
         port: this.app.env.SOCKET_PORT,
+        // Left out when unset, so socket-be keeps listening on all interfaces.
+        ...(socketHost ? { webSocketOptions: { host: socketHost } } : {}),
         debug: this.app.config.debug,
         disableEncryption: this.app.config.bridge.disable_encryption,
       },
@@ -60,8 +70,13 @@ export class MinecraftHandler {
   }
 
   async start(): Promise<void> {
-    await this.script.start();
-    this.logger.info(_t('console.script.ready', this.script.port));
+    const host = this.app.env.BRIDGE_HOST;
+    try {
+      await this.script.start();
+    } catch (error) {
+      throw describeListenError(error, 'BRIDGE_HOST', host);
+    }
+    this.logger.info(_t('console.script.ready', this.script.port) + listenHostSuffix(host));
   }
 
   async stop() {
@@ -107,11 +122,17 @@ export class MinecraftHandler {
   }
 
   private onOpen() {
-    this.logger.info(_t('console.socket.ready', this.app.env.SOCKET_PORT));
+    const { SOCKET_HOST: host, SOCKET_PORT: port } = this.app.env;
+    this.logger.info(_t('console.socket.ready', port) + listenHostSuffix(host));
     this.logger.info(_t('console.socket.command'));
-    this.logger.info(`  Local:   ${green(`/connect localhost:${this.app.env.SOCKET_PORT}`)}`);
+    if (isSpecificHost(host)) {
+      // Only this address accepts connections, so the localhost and network hints would not all work.
+      this.logger.info(`  Address: ${green(`/connect ${formatHostPort(host, port)}`)}`);
+      return;
+    }
+    this.logger.info(`  Local:   ${green(`/connect localhost:${port}`)}`);
     const networkCommands = getNetworkIPv4Addresses().map(({ address, interfaceName }) => ({
-      command: `/connect ${address}:${this.app.env.SOCKET_PORT}`,
+      command: `/connect ${address}:${port}`,
       interfaceName,
     }));
     const commandWidth = Math.max(0, ...networkCommands.map(({ command }) => command.length));

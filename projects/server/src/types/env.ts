@@ -7,6 +7,8 @@ export const envSchema = z.object({
   DISCORD_WEBHOOK_URL: z.url().optional().describe('Webhook URL used only for Minecraft chat messages'),
   SOCKET_PORT: z.coerce.number().int().positive().optional().describe('Port used for websocket connection'),
   BRIDGE_PORT: z.coerce.number().int().positive().optional().describe('Port used for BDS connection'),
+  SOCKET_HOST: z.string().trim().optional().describe('Listen address used for websocket connection'),
+  BRIDGE_HOST: z.string().trim().optional().describe('Listen address used for BDS connection'),
 });
 
 export type Env = z.infer<typeof envSchema>;

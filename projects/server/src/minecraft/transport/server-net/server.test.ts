@@ -1,7 +1,7 @@
 import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { describe, expect, test } from 'bun:test';
-import { WebSocket, type RawData } from 'ws';
+import { WebSocket, type RawData, type WebSocketServer } from 'ws';
 import {
   ActionId,
   DisconnectReason,
@@ -12,6 +12,26 @@ import {
   type ClientBoundPacket,
 } from '@discord-mcbe/shared';
 import { bearerAuth, ServerNetBridgeServer } from './server';
+
+describe('ServerNetBridgeServer listen host', () => {
+  test('has no host unless one is given', () => {
+    expect(createBridge(0).host).toBeUndefined();
+    expect(new ServerNetBridgeServer({ port: 0, host: '', handlePacket: () => null }).host).toBeUndefined();
+  });
+
+  test('listens on the given host', async () => {
+    const port = await getAvailablePort();
+    const server = new ServerNetBridgeServer({ port, host: '127.0.0.1', handlePacket: () => null });
+    await server.start();
+    try {
+      expect(server.host).toBe('127.0.0.1');
+      const { server: wss } = server as unknown as { server: WebSocketServer };
+      expect(wss.address()).toMatchObject({ address: '127.0.0.1', port });
+    } finally {
+      await server.stop();
+    }
+  });
+});
 
 describe('ServerNetBridgeServer protocol v3', () => {
   test('authenticates before creating a session', async () => {

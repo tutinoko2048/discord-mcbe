@@ -31,6 +31,10 @@ BRIDGE_PORT=23191
 | `CHANNEL_ID`    |    ✓     | —       | Text channel used for Minecraft chat relay           |
 | `SOCKET_PORT`   |          | `3063`  | WebSocket port used by `/connect` for regular worlds |
 | `BRIDGE_PORT`   |          | `23191` | Bridge port used by the BDS add-on                   |
+| `SOCKET_HOST`   |          | —       | Listen address for `/connect` from regular worlds    |
+| `BRIDGE_HOST`   |          | —       | Listen address for the BDS add-on                    |
+
+When `SOCKET_HOST` or `BRIDGE_HOST` is not set, discord-mcbe accepts connections on all network interfaces. Set it to `127.0.0.1` if Minecraft or BDS only connects from the same machine as discord-mcbe.
 
 <Aside type="danger" title="Do not share .env">
   Keep `.env` out of version control and remove tokens from logs before sharing them. Reset an exposed token
