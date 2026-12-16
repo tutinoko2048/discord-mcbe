@@ -31,5 +31,7 @@ export function createMinecraftChatWebhookMessage({
     username,
     content,
     ...(avatarURL ? { avatarURL } : {}),
+    // Minecraft chat is user-controlled; never let it ping @everyone, roles or users.
+    allowedMentions: { parse: [] },
   };
 }
