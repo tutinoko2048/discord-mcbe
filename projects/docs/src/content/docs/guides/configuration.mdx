@@ -31,6 +31,10 @@ BRIDGE_PORT=23191
 | `CHANNEL_ID`    |  ✓   | —          | Minecraftとのチャット連携に使うテキストチャンネルのID |
 | `SOCKET_PORT`   |      | `3063`     | ローカルワールドから`/connect`するWebSocketポート     |
 | `BRIDGE_PORT`   |      | `23191`    | BDSアドオンが接続するBridgeポート                     |
+| `SOCKET_HOST`   |      | —          | ローカルワールドからの接続を待ち受けるアドレス        |
+| `BRIDGE_HOST`   |      | —          | BDSアドオンからの接続を待ち受けるアドレス             |
+
+`SOCKET_HOST`と`BRIDGE_HOST`を設定しない場合は、すべてのネットワークインターフェースで接続を待ち受けます。MinecraftやBDSをdiscord-mcbeと同じマシンでしか使わない場合は`127.0.0.1`を指定してください。
 
 ## <Icon name="setting" />config.json
 

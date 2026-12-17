@@ -22,6 +22,9 @@ const defaultEnv: ExtractOptional<Env> = {
   DISCORD_WEBHOOK_URL: '',
   SOCKET_PORT: 3063,
   BRIDGE_PORT: 23191,
+  // Empty means no host is given to the servers, so they listen on all interfaces.
+  SOCKET_HOST: '',
+  BRIDGE_HOST: '',
 };
 
 export class Application extends ExtendedEmitter<ApplicationEvents> {

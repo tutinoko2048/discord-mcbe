@@ -16,6 +16,7 @@ import {
 } from 'socket-be';
 import { SocketSession } from './session';
 import { AddonNotInstalledError } from '../errors';
+import { describeListenError } from '../listen-address';
 import { Logger } from '../../../util';
 
 import type { ServerBoundPacketHandler } from '../types';
@@ -52,7 +53,12 @@ export class WebSocketBridgeServer extends EventEmitter<ServerEvents> {
     // when its server restarts) would otherwise be thrown as an uncaught exception and kill the process.
     // Terminating the socket closes it right away, which removes the world as usual.
     const { wss } = this.server.network;
-    wss.on('error', (error) => this.logger.error('WebSocket server error:', error));
+    wss.on('error', (error) =>
+      this.logger.error(
+        'WebSocket server error:',
+        describeListenError(error, 'SOCKET_HOST', this.app.env.SOCKET_HOST),
+      ),
+    );
     wss.on('connection', (ws) => {
       ws.on('error', (error) => {
         this.logger.debug('WebSocket connection error:', error.message);

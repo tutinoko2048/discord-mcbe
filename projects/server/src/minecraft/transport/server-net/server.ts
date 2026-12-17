@@ -25,6 +25,8 @@ import { ServerNetSession } from './session';
 
 export interface ServerNetBridgeOptions {
   port: number;
+  /** Address to listen on. All interfaces when omitted or empty. */
+  host?: string;
   handlePacket: ServerBoundPacketHandler;
 }
 
@@ -45,6 +47,7 @@ export class ServerNetBridgeServer extends EventEmitter<ServerNetBridgeEvents> {
   static readonly PROTOCOL_VERSION = SERVER_NET_BRIDGE_PROTOCOL_VERSION;
 
   readonly port: number;
+  readonly host: string | undefined;
   readonly sessions = new Set<ServerNetSession>();
 
   private readonly handlePacket: ServerBoundPacketHandler;
@@ -54,6 +57,7 @@ export class ServerNetBridgeServer extends EventEmitter<ServerNetBridgeEvents> {
   constructor(options: ServerNetBridgeOptions) {
     super();
     this.port = options.port;
+    this.host = options.host || undefined;
     this.handlePacket = options.handlePacket;
   }
 
@@ -66,6 +70,8 @@ export class ServerNetBridgeServer extends EventEmitter<ServerNetBridgeEvents> {
     if (this.server) return Promise.resolve();
     return new Promise((resolve, reject) => {
       const options: ServerOptions = { port: this.port };
+      // Without a host the options stay as they were, so the server listens on all interfaces.
+      if (this.host) options.host = this.host;
       const authenticator = this.authenticator;
       if (authenticator) {
         options.verifyClient = ({ req }, callback) => {
