@@ -12,7 +12,7 @@ describe('createMinecraftChatWebhookMessage', () => {
         pfid: 'xbl:123/456' as Pfid,
         content: 'hello',
       }),
-    ).toEqual({ username: 'Player One', content: 'hello' });
+    ).toEqual({ username: 'Player One', content: 'hello', allowedMentions: { parse: [] } });
   });
 
   it('shows the display name as the username but keeps the plain name in the avatar URL', () => {
@@ -30,6 +30,7 @@ describe('createMinecraftChatWebhookMessage', () => {
       username: 'main | [JP] Player One',
       content: 'hello',
       avatarURL: 'https://example.com/faces/Player%20One',
+      allowedMentions: { parse: [] },
     });
   });
 
@@ -47,6 +48,19 @@ describe('createMinecraftChatWebhookMessage', () => {
       username: 'survival | Player One',
       content: 'hello',
       avatarURL: 'https://example.com/faces/Player%20One/xbl%3A123%2F456',
+      allowedMentions: { parse: [] },
     });
+  });
+
+  it('disables all mentions so chat like @everyone cannot ping', () => {
+    expect(
+      createMinecraftChatWebhookMessage({
+        worldName: 'main',
+        worldCount: 1,
+        senderName: 'Player One',
+        pfid: 'xbl:123/456' as Pfid,
+        content: '@everyone <@&123> <@456>',
+      }).allowedMentions,
+    ).toEqual({ parse: [] });
   });
 });
