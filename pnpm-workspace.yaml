@@ -10,21 +10,21 @@ allowBuilds:
   rolldown: true
 
 catalog:
-  '@bedrock-apis/env-types': 1.1.0-rc
-  '@minecraft/server': 2.11.0-beta.1.26.52-stable
-  '@minecraft/server-admin': 1.0.0-beta.1.26.52-stable
-  '@minecraft/server-net': 1.0.0-beta.1.26.52-stable
-  '@minecraft/server-ui': 2.2.0
+  '@bedrock-apis/env-types': 1.26.71
+  '@minecraft/server': 2.13.0-beta.1.26.71-stable
+  '@minecraft/server-admin': 1.0.0-beta.1.26.71-stable
+  '@minecraft/server-net': 1.0.0-beta.1.26.71-stable
+  '@minecraft/server-ui': 2.4.0
   '@types/ws': ^8.18.2
   bun-types: ^1.4.5
   jsonc-parser: ^3.3.1
   picocolors: ^1.1.1
-  ws: ^8.23.1
+  ws: ^8.23.4
   valibot: ^1.6.0
   semver: ^7.8.6
   '@types/semver': ^7.8.0
-  vite: npm:@voidzero-dev/vite-plus-core@8.4.2000
-  vite-plus: 1.10.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0
 
 overrides:
   '@minecraft/server': 'catalog:'

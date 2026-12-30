@@ -62,14 +62,12 @@ const copy =
       </div>
       <p>{copy.localDescription}</p>
       <div class="links">
-        {
-          assets.local.map((asset) => (
-            <a class="download-button" href={asset.url}>
-              {copy[asset.extension]}
-              {asset.size && <span class="file-size">{asset.size}</span>}
-            </a>
-          ))
-        }
+        {assets.local.map((asset) => (
+          <a class="download-button" href={asset.url}>
+            {copy[asset.extension]}
+            {asset.size && <span class="file-size">{asset.size}</span>}
+          </a>
+        ))}
       </div>
     </section>
     <section>
@@ -79,18 +77,18 @@ const copy =
       </div>
       <p>{copy.bdsDescription}</p>
       <div class="links">
-        {
-          assets.bds.map((asset) => (
-            <a class="download-button" href={asset.url}>
-              {copy[asset.extension]}
-              {asset.size && <span class="file-size">{asset.size}</span>}
-            </a>
-          ))
-        }
+        {assets.bds.map((asset) => (
+          <a class="download-button" href={asset.url}>
+            {copy[asset.extension]}
+            {asset.size && <span class="file-size">{asset.size}</span>}
+          </a>
+        ))}
       </div>
     </section>
   </div>
-  <a class="release-link" href={releaseUrl}>{copy.releasePage}</a>
+  <a class="release-link" href={releaseUrl}>
+    {copy.releasePage}
+  </a>
 </div>
 
 <style>

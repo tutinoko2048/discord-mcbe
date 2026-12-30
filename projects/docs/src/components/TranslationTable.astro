@@ -17,7 +17,8 @@ const localeMaps: Record<string, Record<string, string>> = {};
 const sourceMaps: Record<string, Set<string>> = {};
 
 for (const [filePath, map] of Object.entries(localeFiles).sort(
-  ([a], [b]) => Number(a.includes('.generated.json')) - Number(b.includes('.generated.json')) || a.localeCompare(b),
+  ([a], [b]) =>
+    Number(a.includes('.generated.json')) - Number(b.includes('.generated.json')) || a.localeCompare(b),
 )) {
   const fileName = filePath.split('/').at(-1)!;
   const locale = fileName.replace(/\.generated\.json$/, '').replace(/\.json$/, '');
@@ -28,7 +29,9 @@ for (const [filePath, map] of Object.entries(localeFiles).sort(
 }
 
 const keys = Object.keys(localeMaps[FALLBACK_LOCALE]);
-const locales = Object.keys(localeMaps).toSorted().map((id) => ({ id }));
+const locales = Object.keys(localeMaps)
+  .toSorted()
+  .map((id) => ({ id }));
 const selectedLocale = localeMaps[defaultLocale] ? defaultLocale : FALLBACK_LOCALE;
 
 function getInheritedFrom(locale: string, key: string): string {
@@ -40,7 +43,11 @@ function getInheritedFrom(locale: string, key: string): string {
   <label>
     {t('translation.previewLanguage')}
     <select aria-label={t('translation.previewLanguage')} data-translation-select>
-      {locales.map((locale) => <option value={locale.id} selected={locale.id === selectedLocale}>{locale.id}</option>)}
+      {locales.map((locale) => (
+        <option value={locale.id} selected={locale.id === selectedLocale}>
+          {locale.id}
+        </option>
+      ))}
     </select>
   </label>
 
@@ -60,7 +67,9 @@ function getInheritedFrom(locale: string, key: string): string {
               const value = resolveTranslation(key, localeMaps[locale.id], localeMaps[FALLBACK_LOCALE]);
               return (
                 <tr>
-                  <td><code>{key}</code></td>
+                  <td>
+                    <code>{key}</code>
+                  </td>
                   <td>{value ?? t('translation.missing')}</td>
                   <td>{getInheritedFrom(locale.id, key)}</td>
                 </tr>
@@ -77,7 +86,10 @@ function getInheritedFrom(locale: string, key: string): string {
   for (const root of document.querySelectorAll('[data-translation-preview]')) {
     const select = root.querySelector('[data-translation-select]');
     const tables = root.querySelectorAll('[data-translation-locale]');
-    const update = () => tables.forEach((table) => { table.hidden = table.dataset.translationLocale !== select.value; });
+    const update = () =>
+      tables.forEach((table) => {
+        table.hidden = table.dataset.translationLocale !== select.value;
+      });
     select?.addEventListener('change', update);
     update();
   }

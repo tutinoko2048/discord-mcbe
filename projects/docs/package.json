@@ -17,19 +17,19 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/starlight": "^0.43.2",
-    "astro": "^7.4.14",
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.4",
     "sharp": "^0.35.6",
     "starlight-theme-rapide": "^0.7.0",
     "ua-parser-modern": "^0.1.1"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^2.0.1",
+    "@cloudflare/vite-plugin": "^2.2.3",
     "@discord-mcbe/internal-config": "workspace:",
     "@discord-mcbe/shared": "workspace:*",
-    "@iconify-json/lucide": "^1.2.165",
-    "cf": "^1.0.0",
+    "@iconify-json/lucide": "^1.2.170",
+    "cf": "^1.4.0",
     "typescript": "^6.0.3",
-    "unplugin-icons": "^24.0.0"
+    "unplugin-icons": "^24.0.1"
   }
 }

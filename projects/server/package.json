@@ -44,7 +44,7 @@
     "@discord-mcbe/shared": "workspace:*",
     "@minecraft/server": "catalog:",
     "colorette": "^2.0.20",
-    "discord.js": "^14.28.1",
+    "discord.js": "^14.29.0",
     "jsonc-parser": "catalog:",
     "semver": "catalog:",
     "socket-be": "^2.8.1",

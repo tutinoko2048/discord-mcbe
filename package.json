@@ -17,10 +17,10 @@
     "create-release-assets": "bun run scripts/create-release-assets.ts"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "bun-types": "catalog:",
-    "rimraf": "^6.1.4",
-    "turbo": "^2.11.14",
+    "rimraf": "^6.1.6",
+    "turbo": "^2.11.18",
     "typedoc": "^0.28.20",
     "typedoc-material-theme": "^1.4.1",
     "typedoc-plugin-merge-modules": "^7.0.0",
@@ -28,10 +28,15 @@
     "vite-plus": "catalog:"
   },
   "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.31.0",
+      "onFail": "download"
+    },
     "runtime": [
       {
         "name": "node",
-        "version": "^26.15.0",
+        "version": "^26.15.1",
         "onFail": "download"
       },
       {
@@ -40,6 +45,5 @@
         "onFail": "download"
       }
     ]
-  },
-  "packageManager": "pnpm@12.28.0"
+  }
 }
